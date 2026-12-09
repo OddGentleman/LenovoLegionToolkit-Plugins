@@ -83,7 +83,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     result[fanId] = fanId switch
                     {
                         2 => table.GpuFanSpeed,
-                        4 => table.PchFanSpeed,
+                        4 => GetSystemFanSpeed(table, fanId),
                         _ => table.CpuFanSpeed,
                     };
                 }
@@ -91,6 +91,20 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             catch { /* Ignore */ }
 
             return result;
+        }
+
+        // Legion Toolkit 2.38 replaced the single PCH fan with a list of system fans keyed by fan ID.
+        private static int GetSystemFanSpeed(FanSpeedTable table, int fanId)
+        {
+            foreach (var fan in table.SystemFans)
+            {
+                if (fan.FanId == fanId)
+                {
+                    return fan.Speed;
+                }
+            }
+
+            return table.SystemFans.Count > 0 ? table.SystemFans[0].Speed : table.CpuFanSpeed;
         }
 
         public void Dispose()

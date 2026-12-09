@@ -197,7 +197,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return fanId switch
             {
                 2 => CapabilityID.GpuCurrentFanSpeed,
-                4 => CapabilityID.PchCurrentFanSpeed,
+                4 => CapabilityID.SystemCurrentFanSpeed,
                 _ => CapabilityID.CpuCurrentFanSpeed,
             };
         }
