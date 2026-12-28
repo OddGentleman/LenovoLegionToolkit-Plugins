@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -21,6 +22,8 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private int _fanId;
         private double _graphWidth, _graphHeight;
         private CancellationTokenSource? _saveCts;
+        private bool _hasPendingSave;
+        private volatile bool _detached;
         private bool _isEnforcingMonotonicity;
         private CurveNode? _nodeToSelectNext;
         private (bool Enabled, int MinTemp, int MaxTemp, int Percent) _safetySignature;
@@ -59,7 +62,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             RefreshGraphPoints();
         }
 
-        private void OnCurveNodesCollectionChanged(object? s, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        private void OnCurveNodesCollectionChanged(object? s, NotifyCollectionChangedEventArgs e)
         {
             if (e.OldItems != null) foreach (CurveNode node in e.OldItems) node.PropertyChanged -= OnCurveNodePropertyChanged;
             if (e.NewItems != null) foreach (CurveNode node in e.NewItems) node.PropertyChanged += OnCurveNodePropertyChanged;
@@ -139,16 +142,27 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _saveCts?.Cancel();
             _saveCts?.Dispose();
             _saveCts = new CancellationTokenSource();
+            _hasPendingSave = true;
             var token = _saveCts.Token;
 
             try
             {
                 await Task.Delay(_configManager.Settings.UiDebounceDelayMs, token);
-                
+
+                if (_detached)
+                {
+                    return;
+                }
+
                 await _configManager.SaveEntryAsync(_entry);
+                _hasPendingSave = false;
             }
-            catch (TaskCanceledException) 
-            { 
+            catch (TaskCanceledException)
+            {
+            }
+            catch (Exception ex)
+            {
+                Logger.Error("Saving fan curve entry failed", ex);
             }
         }
 
@@ -292,14 +306,20 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         private void OnMonitoringUpdated(int fanId, FanMonitoringSnapshot snapshot)
         {
-            if (fanId != _fanId) return;
+            if (_detached || fanId != _fanId) return;
 
             var safetySettings = _configManager.Settings;
             var safetySignature = (safetySettings.EnableThermalSafetyNet, safetySettings.SafeMinTemp, safetySettings.SafeMaxTemp, safetySettings.SafeMaxPercentAtMaxTemp);
             if (safetySignature != _safetySignature)
             {
                 _safetySignature = safetySignature;
-                UpdateGraphPointsFromNodes();
+                Application.Current?.Dispatcher.InvokeAsync(() =>
+                {
+                    if (!_detached)
+                    {
+                        UpdateGraphPointsFromNodes();
+                    }
+                });
             }
             DisplayTemp = $"{snapshot.Temperature:F0} °C";
             ActualRpmDisplay = $"{snapshot.Rpm} RPM";
@@ -310,7 +330,13 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             {
                 _reportedMaxRpm = snapshot.MaxRpm;
                 OnPropertyChanged(nameof(MaxRpm));
-                System.Windows.Application.Current?.Dispatcher.InvokeAsync(RefreshGraphPoints);
+                Application.Current?.Dispatcher.InvokeAsync(() =>
+                {
+                    if (!_detached)
+                    {
+                        RefreshGraphPoints();
+                    }
+                });
             }
 
             RangeDisplay = $"{snapshot.MinRpm} - {snapshot.MaxRpm} RPM";
@@ -359,6 +385,22 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 
         public void Detach()
         {
+            _detached = true;
+            _saveCts?.Cancel();
+            _saveCts?.Dispose();
+            _saveCts = null;
+            if (_hasPendingSave)
+            {
+                _hasPendingSave = false;
+                try
+                {
+                    _configManager.SaveEntry(_entry);
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error("Flushing fan curve entry on detach failed", ex);
+                }
+            }
             _monitoring.MonitoringUpdated -= OnMonitoringUpdated;
             CurveNodes.CollectionChanged -= OnCurveNodesCollectionChanged;
             foreach (var node in CurveNodes)

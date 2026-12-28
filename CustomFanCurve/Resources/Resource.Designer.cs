@@ -106,7 +106,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add a new node.
+        ///   Looks up a localized string similar to Add a new node..
         /// </summary>
         public static string AddNodeTooltip {
             get {
@@ -223,6 +223,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Critical Temperature Override.
+        /// </summary>
+        public static string CriticalOverrideHeader {
+            get {
+                return ResourceManager.GetString("CriticalOverrideHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Critical Temperature.
         /// </summary>
         public static string CriticalTemp {
@@ -241,6 +250,24 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to How long the hotter chip must stay at or above the critical temperature before both fans go to full speed. Short boost spikes are ignored. 0 reacts at once..
+        /// </summary>
+        public static string CriticalTempHoldSecondsDesc {
+            get {
+                return ResourceManager.GetString("CriticalTempHoldSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical Temperature Hold (s).
+        /// </summary>
+        public static string CriticalTempHoldSecondsLabel {
+            get {
+                return ResourceManager.GetString("CriticalTempHoldSecondsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Safety &amp; Overrides.
         /// </summary>
         public static string CriticalTempSafety {
@@ -255,6 +282,33 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string CurrentSpeed {
             get {
                 return ResourceManager.GetString("CurrentSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Curve Spike Filter.
+        /// </summary>
+        public static string CurveSpikeFilter {
+            get {
+                return ResourceManager.GetString("CurveSpikeFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Applies the Smart Auto spike filter to the custom curve: fans wait a few seconds (less when hot) before ramping up gradually toward the curve, and hold briefly before gliding down. Under sustained heat they hold longer and climb more gently. Emergency temperatures bypass the filter. Uses the same timings as Smart Auto..
+        /// </summary>
+        public static string CurveSpikeFilterDesc {
+            get {
+                return ResourceManager.GetString("CurveSpikeFilterDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Fan Curve is enabled but inactive until you switch to Custom mode or enable &quot;Apply to All Power Modes&quot; in Settings..
+        /// </summary>
+        public static string CustomFanPowerModeWarningDescription {
+            get {
+                return ResourceManager.GetString("CustomFanPowerModeWarningDescription", resourceCulture);
             }
         }
         
@@ -331,7 +385,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Weight of new temperature readings in the Exponential Moving Average filter. Lower values increase smoothing but introduce response latency..
+        ///   Looks up a localized string similar to Controls the Exponential Moving Average weight for new temperature readings, where lower values smooth more with slower response..
         /// </summary>
         public static string EmaAlphaDesc {
             get {
@@ -363,24 +417,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string EnableAcousticOffsetDesc {
             get {
                 return ResourceManager.GetString("EnableAcousticOffsetDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Custom Fan Curve.
-        /// </summary>
-        public static string EnableCurve {
-            get {
-                return ResourceManager.GetString("EnableCurve", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restores default BIOS automatic fan control when disabled..
-        /// </summary>
-        public static string EnableCurveDesc {
-            get {
-                return ResourceManager.GetString("EnableCurveDesc", resourceCulture);
             }
         }
         
@@ -429,8 +465,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        
-        
         /// <summary>
         ///   Looks up a localized string similar to Predictive Engine.
         /// </summary>
@@ -476,8 +510,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        
-        
         /// <summary>
         ///   Looks up a localized string similar to Thermal Safety Net.
         /// </summary>
@@ -488,11 +520,47 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fan Range.
+        /// </summary>
+        public static string FanRange {
+            get {
+                return ResourceManager.GetString("FanRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lowest and highest speed this fan can be commanded to, as reported by the hardware..
+        /// </summary>
+        public static string FanRangeTooltip {
+            get {
+                return ResourceManager.GetString("FanRangeTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fan Speed.
         /// </summary>
         public static string FanSpeed {
             get {
                 return ResourceManager.GetString("FanSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speed Step.
+        /// </summary>
+        public static string FanSpeedStep {
+            get {
+                return ResourceManager.GetString("FanSpeedStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speed changes in increments of this many RPM..
+        /// </summary>
+        public static string FanSpeedStepTooltip {
+            get {
+                return ResourceManager.GetString("FanSpeedStepTooltip", resourceCulture);
             }
         }
         
@@ -533,24 +601,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Force Write When Target is 0.
-        /// </summary>
-        public static string ForceWriteWhenRpmZero {
-            get {
-                return ResourceManager.GetString("ForceWriteWhenRpmZero", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Forces writing to the EC when target RPM is 0 to ensure fans halt completely..
-        /// </summary>
-        public static string ForceWriteWhenRpmZeroDesc {
-            get {
-                return ResourceManager.GetString("ForceWriteWhenRpmZeroDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Full Speed....
         /// </summary>
         public static string FullSpeedActive {
@@ -583,6 +633,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string GpuFan {
             get {
                 return ResourceManager.GetString("GpuFan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hardware sensors background polling must be enabled in settings for Custom Fan Curve to function..
+        /// </summary>
+        public static string HardwareSensorsWarningDescription {
+            get {
+                return ResourceManager.GetString("HardwareSensorsWarningDescription", resourceCulture);
             }
         }
         
@@ -686,6 +745,33 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Minimum Fan Speed.
+        /// </summary>
+        public static string MinimumSpeedPercent {
+            get {
+                return ResourceManager.GetString("MinimumSpeedPercent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sets the lowest fan speed the curve may command, as a percentage of maximum RPM..
+        /// </summary>
+        public static string MinimumSpeedPercentDesc {
+            get {
+                return ResourceManager.GetString("MinimumSpeedPercentDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accepts 0 to 100 where 0 allows the fan to stop, unless the hardware enforces its own minimum speed..
+        /// </summary>
+        public static string MinimumSpeedPercentTooltip {
+            get {
+                return ResourceManager.GetString("MinimumSpeedPercentTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mode Switch.
         /// </summary>
         public static string ModeSwitch {
@@ -703,7 +789,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        
+        /// <summary>
+        ///   Looks up a localized string similar to You need to install PawnIO first to use hardware sensors!.
+        /// </summary>
+        public static string PawnIOWarningDescription {
+            get {
+                return ResourceManager.GetString("PawnIOWarningDescription", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Predictive Engine.
@@ -850,6 +943,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Thermal safety floor.
+        /// </summary>
+        public static string SafetyFloorLegend {
+            get {
+                return ResourceManager.GetString("SafetyFloorLegend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Save.
         /// </summary>
         public static string Save {
@@ -922,15 +1024,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to System Default (Auto).
-        /// </summary>
-        public static string SensorSourceDefault {
-            get {
-                return ResourceManager.GetString("SensorSourceDefault", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to CPU temperature.
         /// </summary>
         public static string SensorSourceCpuTemperature {
@@ -940,11 +1033,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GPU temperature.
+        ///   Looks up a localized string similar to System Default (Auto).
         /// </summary>
-        public static string SensorSourceGpuTemperature {
+        public static string SensorSourceDefault {
             get {
-                return ResourceManager.GetString("SensorSourceGpuTemperature", resourceCulture);
+                return ResourceManager.GetString("SensorSourceDefault", resourceCulture);
             }
         }
         
@@ -954,6 +1047,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string SensorSourceDesc {
             get {
                 return ResourceManager.GetString("SensorSourceDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU temperature.
+        /// </summary>
+        public static string SensorSourceGpuTemperature {
+            get {
+                return ResourceManager.GetString("SensorSourceGpuTemperature", resourceCulture);
             }
         }
         
@@ -985,7 +1087,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manual fan curves are disabled. The autonomous thermal controller is managing fan speeds based on real-time temperature and power consumption..
+        ///   Looks up a localized string similar to Manual fan curves are disabled while the autonomous thermal controller manages fan speeds from real-time temperature and power consumption..
         /// </summary>
         public static string SmartAutoDashboardSubtitle {
             get {
@@ -1012,11 +1114,92 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autonomously manages fan speeds using fuzzy logic based on real-time temperature and power consumption. Manual fan curves are bypassed..
+        ///   Looks up a localized string similar to Active Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionActive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aggressive Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionAggressive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionAggressive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Balanced Cooling.
+        /// </summary>
+        public static string SmartAutoDecisionBalanced {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionBalanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max Cooling Override.
+        /// </summary>
+        public static string SmartAutoDecisionMaxOverride {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionMaxOverride", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pre-emptive Ramp Up.
+        /// </summary>
+        public static string SmartAutoDecisionPreemptive {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionPreemptive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ramping for Load.
+        /// </summary>
+        public static string SmartAutoDecisionRamping {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionRamping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maintaining Silent Profile.
+        /// </summary>
+        public static string SmartAutoDecisionSilent {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionSilent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dampening Brief Spike.
+        /// </summary>
+        public static string SmartAutoDecisionSpikeDampen {
+            get {
+                return ResourceManager.GetString("SmartAutoDecisionSpikeDampen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves..
         /// </summary>
         public static string SmartAutoDescription {
             get {
                 return ResourceManager.GetString("SmartAutoDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Fan Curve is disabled..
+        /// </summary>
+        public static string SmartAutoDisabled {
+            get {
+                return ResourceManager.GetString("SmartAutoDisabled", resourceCulture);
             }
         }
         
@@ -1046,7 +1229,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
                 return ResourceManager.GetString("SmartAutoNotUsed", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Not used while Smart Auto holds the minimum speed at idle..
         /// </summary>
@@ -1055,76 +1238,58 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
                 return ResourceManager.GetString("SmartAutoNotUsedHoldMinimum", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Not used while the Smart Auto spike filter is on..
+        ///   Looks up a localized string similar to Not used while the spike filter is on..
         /// </summary>
         public static string SmartAutoNotUsedSpikeFilter {
             get {
                 return ResourceManager.GetString("SmartAutoNotUsedSpikeFilter", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Hold Minimum Speed at Idle.
+        ///   Looks up a localized string similar to Heavy Load.
         /// </summary>
-        public static string SmartHoldMinimumAtIdle {
+        public static string SmartAutoPowerHeavy {
             get {
-                return ResourceManager.GetString("SmartHoldMinimumAtIdle", resourceCulture);
+                return ResourceManager.GetString("SmartAutoPowerHeavy", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to When the target is below the fan minimum, keep the fan at its minimum instead of handing control back to the BIOS..
+        ///   Looks up a localized string similar to Idle.
         /// </summary>
-        public static string SmartHoldMinimumAtIdleDesc {
+        public static string SmartAutoPowerIdle {
             get {
-                return ResourceManager.GetString("SmartHoldMinimumAtIdleDesc", resourceCulture);
+                return ResourceManager.GetString("SmartAutoPowerIdle", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Curve Spike Filter.
+        ///   Looks up a localized string similar to Light Load.
         /// </summary>
-        public static string CurveSpikeFilter {
+        public static string SmartAutoPowerLight {
             get {
-                return ResourceManager.GetString("CurveSpikeFilter", resourceCulture);
+                return ResourceManager.GetString("SmartAutoPowerLight", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Applies the Smart Auto spike filter to the custom curve..
-        /// </summary>
-        public static string CurveSpikeFilterDesc {
-            get {
-                return ResourceManager.GetString("CurveSpikeFilterDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Spike Filter.
-        /// </summary>
-        public static string SmartSpikeFilter {
-            get {
-                return ResourceManager.GetString("SmartSpikeFilter", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ignores short load spikes..
-        /// </summary>
-        public static string SmartSpikeFilterDesc {
-            get {
-                return ResourceManager.GetString("SmartSpikeFilterDesc", resourceCulture);
-            }
-        }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Power Load:.
         /// </summary>
         public static string SmartAutoPowerLoad {
             get {
                 return ResourceManager.GetString("SmartAutoPowerLoad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to N/A.
+        /// </summary>
+        public static string SmartAutoPowerUnavailable {
+            get {
+                return ResourceManager.GetString("SmartAutoPowerUnavailable", resourceCulture);
             }
         }
         
@@ -1138,11 +1303,407 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cold.
+        /// </summary>
+        public static string SmartAutoThermalCold {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalCold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Critical.
+        /// </summary>
+        public static string SmartAutoThermalCritical {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalCritical", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hot.
+        /// </summary>
+        public static string SmartAutoThermalHot {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalHot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Thermal State:.
         /// </summary>
         public static string SmartAutoThermalState {
             get {
                 return ResourceManager.GetString("SmartAutoThermalState", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warm.
+        /// </summary>
+        public static string SmartAutoThermalWarm {
+            get {
+                return ResourceManager.GetString("SmartAutoThermalWarm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU power that counts as full load. Set it to the CPU long-term power limit..
+        /// </summary>
+        public static string SmartCpuFullPowerWDesc {
+            get {
+                return ResourceManager.GetString("SmartCpuFullPowerWDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU Full-Load Power (W).
+        /// </summary>
+        public static string SmartCpuFullPowerWLabel {
+            get {
+                return ResourceManager.GetString("SmartCpuFullPowerWLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU power at or below which the CPU counts as idle..
+        /// </summary>
+        public static string SmartCpuIdlePowerWDesc {
+            get {
+                return ResourceManager.GetString("SmartCpuIdlePowerWDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CPU Idle Power (W).
+        /// </summary>
+        public static string SmartCpuIdlePowerWLabel {
+            get {
+                return ResourceManager.GetString("SmartCpuIdlePowerWLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long the fans keep their speed after demand drops, before gliding down..
+        /// </summary>
+        public static string SmartDecreaseHoldSecondsDesc {
+            get {
+                return ResourceManager.GetString("SmartDecreaseHoldSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decrease Hold (s).
+        /// </summary>
+        public static string SmartDecreaseHoldSecondsLabel {
+            get {
+                return ResourceManager.GetString("SmartDecreaseHoldSecondsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU power that counts as full load. Set it to the GPU TGP plus Dynamic Boost..
+        /// </summary>
+        public static string SmartGpuFullPowerWDesc {
+            get {
+                return ResourceManager.GetString("SmartGpuFullPowerWDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU Full-Load Power (W).
+        /// </summary>
+        public static string SmartGpuFullPowerWLabel {
+            get {
+                return ResourceManager.GetString("SmartGpuFullPowerWLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU power at or below which the GPU counts as idle..
+        /// </summary>
+        public static string SmartGpuIdlePowerWDesc {
+            get {
+                return ResourceManager.GetString("SmartGpuIdlePowerWDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GPU Idle Power (W).
+        /// </summary>
+        public static string SmartGpuIdlePowerWLabel {
+            get {
+                return ResourceManager.GetString("SmartGpuIdlePowerWLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold Minimum Speed at Idle.
+        /// </summary>
+        public static string SmartHoldMinimumAtIdle {
+            get {
+                return ResourceManager.GetString("SmartHoldMinimumAtIdle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When the target is below the fan minimum, keep the fan at its minimum instead of handing control back to the BIOS. Useful when the BIOS idle speed fluctuates; leave off if your BIOS stops the fans at idle..
+        /// </summary>
+        public static string SmartHoldMinimumAtIdleDesc {
+            get {
+                return ResourceManager.GetString("SmartHoldMinimumAtIdleDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smart Auto Power Range.
+        /// </summary>
+        public static string SmartPowerRangeHeader {
+            get {
+                return ResourceManager.GetString("SmartPowerRangeHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Smart Auto maps power draw onto 0–100% load between these values. Up to 40% of the fan speed comes from load..
+        /// </summary>
+        public static string SmartPowerRangeNote {
+            get {
+                return ResourceManager.GetString("SmartPowerRangeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How fast the fans glide down after the hold..
+        /// </summary>
+        public static string SmartRampDownRpmPerSecDesc {
+            get {
+                return ResourceManager.GetString("SmartRampDownRpmPerSecDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ramp-Down Rate (RPM/s).
+        /// </summary>
+        public static string SmartRampDownRpmPerSecLabel {
+            get {
+                return ResourceManager.GetString("SmartRampDownRpmPerSecLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How fast the fans climb once a rise is accepted, while the temperature is below the urgency start temperature..
+        /// </summary>
+        public static string SmartRampUpRpmPerSecDesc {
+            get {
+                return ResourceManager.GetString("SmartRampUpRpmPerSecDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ramp-Up Rate (RPM/s).
+        /// </summary>
+        public static string SmartRampUpRpmPerSecLabel {
+            get {
+                return ResourceManager.GetString("SmartRampUpRpmPerSecLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spike Filter.
+        /// </summary>
+        public static string SmartSpikeFilter {
+            get {
+                return ResourceManager.GetString("SmartSpikeFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ignores short load spikes: fans wait a few seconds (less when hot) before ramping up gradually, and hold briefly before gliding down. Repeated ramp-ups, as in gaming, keep the fans steadier. Emergency temperatures bypass the filter..
+        /// </summary>
+        public static string SmartSpikeFilterDesc {
+            get {
+                return ResourceManager.GetString("SmartSpikeFilterDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long a higher demand must last before the fans start ramping up. Shrinks to 0 between the urgency start and full temperatures..
+        /// </summary>
+        public static string SmartSpikeIgnoreSecondsDesc {
+            get {
+                return ResourceManager.GetString("SmartSpikeIgnoreSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spike Wait (s).
+        /// </summary>
+        public static string SmartSpikeIgnoreSecondsLabel {
+            get {
+                return ResourceManager.GetString("SmartSpikeIgnoreSecondsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hold before gliding down under sustained heat. The longer of this and Decrease Hold applies..
+        /// </summary>
+        public static string SmartSustainedHoldSecondsDesc {
+            get {
+                return ResourceManager.GetString("SmartSustainedHoldSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustained Decrease Hold (s).
+        /// </summary>
+        public static string SmartSustainedHoldSecondsLabel {
+            get {
+                return ResourceManager.GetString("SmartSustainedHoldSecondsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Glide-down rate under sustained heat. The slower of this and Ramp-Down Rate applies..
+        /// </summary>
+        public static string SmartSustainedRampDownRpmPerSecDesc {
+            get {
+                return ResourceManager.GetString("SmartSustainedRampDownRpmPerSecDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustained Ramp-Down Rate (RPM/s).
+        /// </summary>
+        public static string SmartSustainedRampDownRpmPerSecLabel {
+            get {
+                return ResourceManager.GetString("SmartSustainedRampDownRpmPerSecLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highest climb rate under sustained heat, so rises stay gentle between peaks. Never lower than Ramp-Up Rate..
+        /// </summary>
+        public static string SmartSustainedRampUpRpmPerSecDesc {
+            get {
+                return ResourceManager.GetString("SmartSustainedRampUpRpmPerSecDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustained Ramp-Up Rate (RPM/s).
+        /// </summary>
+        public static string SmartSustainedRampUpRpmPerSecLabel {
+            get {
+                return ResourceManager.GetString("SmartSustainedRampUpRpmPerSecLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The averaged temperature counts as sustained heat at or above this value..
+        /// </summary>
+        public static string SmartSustainedTempDesc {
+            get {
+                return ResourceManager.GetString("SmartSustainedTempDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sustained Heat Temperature (°C).
+        /// </summary>
+        public static string SmartSustainedTempLabel {
+            get {
+                return ResourceManager.GetString("SmartSustainedTempLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How many seconds of the hotter chip's temperature are averaged to detect sustained heat..
+        /// </summary>
+        public static string SmartSustainedWindowSecondsDesc {
+            get {
+                return ResourceManager.GetString("SmartSustainedWindowSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Averaging Time (s).
+        /// </summary>
+        public static string SmartSustainedWindowSecondsLabel {
+            get {
+                return ResourceManager.GetString("SmartSustainedWindowSecondsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Temperature where the spike wait is gone and the fans climb at the urgent rate..
+        /// </summary>
+        public static string SmartUrgencyFullTempDesc {
+            get {
+                return ResourceManager.GetString("SmartUrgencyFullTempDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Urgency Full Temperature (°C).
+        /// </summary>
+        public static string SmartUrgencyFullTempLabel {
+            get {
+                return ResourceManager.GetString("SmartUrgencyFullTempLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Temperature where the spike wait starts shrinking and ramp-ups start speeding up..
+        /// </summary>
+        public static string SmartUrgencyStartTempDesc {
+            get {
+                return ResourceManager.GetString("SmartUrgencyStartTempDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Urgency Start Temperature (°C).
+        /// </summary>
+        public static string SmartUrgencyStartTempLabel {
+            get {
+                return ResourceManager.GetString("SmartUrgencyStartTempLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Climb rate at the urgency full temperature. Between the urgency temperatures the rate scales from Ramp-Up Rate to this..
+        /// </summary>
+        public static string SmartUrgentRampUpRpmPerSecDesc {
+            get {
+                return ResourceManager.GetString("SmartUrgentRampUpRpmPerSecDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Urgent Ramp-Up Rate (RPM/s).
+        /// </summary>
+        public static string SmartUrgentRampUpRpmPerSecLabel {
+            get {
+                return ResourceManager.GetString("SmartUrgentRampUpRpmPerSecLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spike Filter Timing.
+        /// </summary>
+        public static string SpikeFilterTimingHeader {
+            get {
+                return ResourceManager.GetString("SpikeFilterTimingHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Used by the Smart Auto Spike Filter and the Curve Spike Filter, whichever is on..
+        /// </summary>
+        public static string SpikeFilterTimingNote {
+            get {
+                return ResourceManager.GetString("SpikeFilterTimingNote", resourceCulture);
             }
         }
         
@@ -1156,8 +1717,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to When a fan is stopped, it needs a higher initial RPM to overcome static friction.
-        ///With spin-up boost enabled, the system briefly runs the fan at a higher RPM before settling to the target..
+        ///   Looks up a localized string similar to Briefly runs a stopped fan at a higher initial RPM to overcome static friction before settling to the target speed..
         /// </summary>
         public static string SpinUpDesc {
             get {
@@ -1256,6 +1816,24 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sustained Heat.
+        /// </summary>
+        public static string SustainedHeatHeader {
+            get {
+                return ResourceManager.GetString("SustainedHeatHeader", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Under sustained heat, such as gaming, the spike filter holds longer and moves more gently, so the fans stay steady between peaks..
+        /// </summary>
+        public static string SustainedHeatNote {
+            get {
+                return ResourceManager.GetString("SustainedHeatNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sync Fan Level.
         /// </summary>
         public static string SyncFanLevel {
@@ -1270,6 +1848,51 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string SyncFanLevelDesc {
             get {
                 return ResourceManager.GetString("SyncFanLevelDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom.
+        /// </summary>
+        public static string SyncPowerRangeCustomMode {
+            get {
+                return ResourceManager.GetString("SyncPowerRangeCustomMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Power mode limits are not available yet on this device. The manual values are used..
+        /// </summary>
+        public static string SyncPowerRangeUnavailable {
+            get {
+                return ResourceManager.GetString("SyncPowerRangeUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: CPU {1}, GPU {2}.
+        /// </summary>
+        public static string SyncPowerRangeValues {
+            get {
+                return ResourceManager.GetString("SyncPowerRangeValues", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sync with Power Mode.
+        /// </summary>
+        public static string SyncPowerRangeWithPowerMode {
+            get {
+                return ResourceManager.GetString("SyncPowerRangeWithPowerMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Takes the full-load power from the power mode in use: the Custom mode preset in Legion Toolkit, or the firmware defaults for Quiet, Balance and Performance. CPU uses the long-term power limit, GPU the TGP plus Dynamic Boost. Idle power stays manual..
+        /// </summary>
+        public static string SyncPowerRangeWithPowerModeDesc {
+            get {
+                return ResourceManager.GetString("SyncPowerRangeWithPowerModeDesc", resourceCulture);
             }
         }
         
@@ -1291,8 +1914,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
             }
         }
         
-        
-        
         /// <summary>
         ///   Looks up a localized string similar to Temperature.
         /// </summary>
@@ -1303,7 +1924,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Enforces safe minimum fan speed thresholds at high temperatures..
+        ///   Looks up a localized string similar to Keeps fan speed rising with temperature and enforces the safe minimum fan percentage..
         /// </summary>
         public static string ThermalSafetyNetDesc {
             get {
@@ -1366,24 +1987,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Use Cached Snapshot for Forced Refresh.
-        /// </summary>
-        public static string UseCachedSnapshot {
-            get {
-                return ResourceManager.GetString("UseCachedSnapshot", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Uses the cached sensor snapshot instead of waiting for a new polling cycle during forced refresh..
-        /// </summary>
-        public static string UseCachedSnapshotDesc {
-            get {
-                return ResourceManager.GetString("UseCachedSnapshotDesc", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Custom Fan Curve (WMI).
         /// </summary>
         public static string WindowTitle {
@@ -1393,23 +1996,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Write Max Each Cycle in Full Speed.
-        /// </summary>
-        public static string WriteEachCycle {
-            get {
-                return ResourceManager.GetString("WriteEachCycle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Write max RPM every calculation cycle in full speed mode.
-        /// </summary>
-        public static string WriteEachCycleDesc {
-            get {
-                return ResourceManager.GetString("WriteEachCycleDesc", resourceCulture);
-            }
-        }
-        /// <summary>
         ///   Looks up a localized string similar to Write RPM in Hundreds.
         /// </summary>
         public static string WriteRpmInHundreds {
@@ -1417,7 +2003,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
                 return ResourceManager.GetString("WriteRpmInHundreds", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Forces fan speed writes in units of 100 RPM instead of raw RPM, for firmware that expects hundreds and would otherwise clamp to maximum..
         /// </summary>
@@ -1426,499 +2012,14 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
                 return ResourceManager.GetString("WriteRpmInHundredsDesc", resourceCulture);
             }
         }
-
+        
         /// <summary>
-        ///   Looks up a localized string similar to Minimum Fan Speed.
-        /// </summary>
-        public static string MinimumSpeedPercent {
-            get {
-                return ResourceManager.GetString("MinimumSpeedPercent", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sets the lowest fan speed the curve may command, as a percentage of maximum RPM..
-        /// </summary>
-        public static string MinimumSpeedPercentDesc {
-            get {
-                return ResourceManager.GetString("MinimumSpeedPercentDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Speed Step.
-        /// </summary>
-        public static string FanSpeedStep {
-            get {
-                return ResourceManager.GetString("FanSpeedStep", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Accepts 0 to 100. A value of 0 disables the floor and allows the fan to stop. On models that report their own minimum speed, that value applies instead..
-        /// </summary>
-        public static string MinimumSpeedPercentTooltip {
-            get {
-                return ResourceManager.GetString("MinimumSpeedPercentTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Enable only if fan speed writes drive the fan to maximum. Required on models that measure fan speed in units of 100 RPM rather than raw RPM..
+        ///   Looks up a localized string similar to Automatically enabled when the speed step is 100 RPM, while enabling it on other models stops the fans unless speed writes drive them to maximum..
         /// </summary>
         public static string WriteRpmInHundredsTooltip {
             get {
                 return ResourceManager.GetString("WriteRpmInHundredsTooltip", resourceCulture);
             }
         }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Lowest and highest speed this fan can be commanded to, as reported by the hardware..
-        /// </summary>
-        public static string FanRangeTooltip {
-            get {
-                return ResourceManager.GetString("FanRangeTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Speed changes in increments of this many RPM..
-        /// </summary>
-        public static string FanSpeedStepTooltip {
-            get {
-                return ResourceManager.GetString("FanSpeedStepTooltip", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Fan Range.
-        /// </summary>
-        public static string FanRange {
-            get {
-                return ResourceManager.GetString("FanRange", resourceCulture);
-            }
-        }
-        /// <summary>
-        ///   Looks up a localized string similar to Thermal safety floor.
-        /// </summary>
-        public static string SafetyFloorLegend {
-            get {
-                return ResourceManager.GetString("SafetyFloorLegend", resourceCulture);
-            }
-        }
-        /// <summary>
-        ///   Looks up a localized string similar to Spike Filter Timing.
-        /// </summary>
-        public static string SpikeFilterTimingHeader {
-            get {
-                return ResourceManager.GetString("SpikeFilterTimingHeader", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Used by the Smart Auto Spike Filter and the Curve Spike Filt.
-        /// </summary>
-        public static string SpikeFilterTimingNote {
-            get {
-                return ResourceManager.GetString("SpikeFilterTimingNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Spike Wait (s).
-        /// </summary>
-        public static string SmartSpikeIgnoreSecondsLabel {
-            get {
-                return ResourceManager.GetString("SmartSpikeIgnoreSecondsLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How long a higher demand must last before the fans start ram.
-        /// </summary>
-        public static string SmartSpikeIgnoreSecondsDesc {
-            get {
-                return ResourceManager.GetString("SmartSpikeIgnoreSecondsDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ramp-Up Rate (RPM/s).
-        /// </summary>
-        public static string SmartRampUpRpmPerSecLabel {
-            get {
-                return ResourceManager.GetString("SmartRampUpRpmPerSecLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How fast the fans climb once a rise is accepted, while the t.
-        /// </summary>
-        public static string SmartRampUpRpmPerSecDesc {
-            get {
-                return ResourceManager.GetString("SmartRampUpRpmPerSecDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Urgent Ramp-Up Rate (RPM/s).
-        /// </summary>
-        public static string SmartUrgentRampUpRpmPerSecLabel {
-            get {
-                return ResourceManager.GetString("SmartUrgentRampUpRpmPerSecLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Climb rate at the urgency full temperature. Between the urge.
-        /// </summary>
-        public static string SmartUrgentRampUpRpmPerSecDesc {
-            get {
-                return ResourceManager.GetString("SmartUrgentRampUpRpmPerSecDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Urgency Start Temperature (°C).
-        /// </summary>
-        public static string SmartUrgencyStartTempLabel {
-            get {
-                return ResourceManager.GetString("SmartUrgencyStartTempLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Temperature where the spike wait starts shrinking and ramp-u.
-        /// </summary>
-        public static string SmartUrgencyStartTempDesc {
-            get {
-                return ResourceManager.GetString("SmartUrgencyStartTempDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Urgency Full Temperature (°C).
-        /// </summary>
-        public static string SmartUrgencyFullTempLabel {
-            get {
-                return ResourceManager.GetString("SmartUrgencyFullTempLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Temperature where the spike wait is gone and the fans climb .
-        /// </summary>
-        public static string SmartUrgencyFullTempDesc {
-            get {
-                return ResourceManager.GetString("SmartUrgencyFullTempDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Decrease Hold (s).
-        /// </summary>
-        public static string SmartDecreaseHoldSecondsLabel {
-            get {
-                return ResourceManager.GetString("SmartDecreaseHoldSecondsLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How long the fans keep their speed after demand drops, befor.
-        /// </summary>
-        public static string SmartDecreaseHoldSecondsDesc {
-            get {
-                return ResourceManager.GetString("SmartDecreaseHoldSecondsDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ramp-Down Rate (RPM/s).
-        /// </summary>
-        public static string SmartRampDownRpmPerSecLabel {
-            get {
-                return ResourceManager.GetString("SmartRampDownRpmPerSecLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How fast the fans glide down after the hold..
-        /// </summary>
-        public static string SmartRampDownRpmPerSecDesc {
-            get {
-                return ResourceManager.GetString("SmartRampDownRpmPerSecDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sustained Heat.
-        /// </summary>
-        public static string SustainedHeatHeader {
-            get {
-                return ResourceManager.GetString("SustainedHeatHeader", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Under sustained heat, such as gaming, the spike filter holds.
-        /// </summary>
-        public static string SustainedHeatNote {
-            get {
-                return ResourceManager.GetString("SustainedHeatNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Averaging Time (s).
-        /// </summary>
-        public static string SmartSustainedWindowSecondsLabel {
-            get {
-                return ResourceManager.GetString("SmartSustainedWindowSecondsLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How many seconds of the hotter chip's temperature are averag.
-        /// </summary>
-        public static string SmartSustainedWindowSecondsDesc {
-            get {
-                return ResourceManager.GetString("SmartSustainedWindowSecondsDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sustained Heat Temperature (°C).
-        /// </summary>
-        public static string SmartSustainedTempLabel {
-            get {
-                return ResourceManager.GetString("SmartSustainedTempLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to The averaged temperature counts as sustained heat at or abov.
-        /// </summary>
-        public static string SmartSustainedTempDesc {
-            get {
-                return ResourceManager.GetString("SmartSustainedTempDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sustained Decrease Hold (s).
-        /// </summary>
-        public static string SmartSustainedHoldSecondsLabel {
-            get {
-                return ResourceManager.GetString("SmartSustainedHoldSecondsLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Hold before gliding down under sustained heat. The longer of.
-        /// </summary>
-        public static string SmartSustainedHoldSecondsDesc {
-            get {
-                return ResourceManager.GetString("SmartSustainedHoldSecondsDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sustained Ramp-Down Rate (RPM/s).
-        /// </summary>
-        public static string SmartSustainedRampDownRpmPerSecLabel {
-            get {
-                return ResourceManager.GetString("SmartSustainedRampDownRpmPerSecLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Glide-down rate under sustained heat. The slower of this and.
-        /// </summary>
-        public static string SmartSustainedRampDownRpmPerSecDesc {
-            get {
-                return ResourceManager.GetString("SmartSustainedRampDownRpmPerSecDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sustained Ramp-Up Rate (RPM/s).
-        /// </summary>
-        public static string SmartSustainedRampUpRpmPerSecLabel {
-            get {
-                return ResourceManager.GetString("SmartSustainedRampUpRpmPerSecLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Highest climb rate under sustained heat, so rises stay gentl.
-        /// </summary>
-        public static string SmartSustainedRampUpRpmPerSecDesc {
-            get {
-                return ResourceManager.GetString("SmartSustainedRampUpRpmPerSecDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Smart Auto Power Range.
-        /// </summary>
-        public static string SmartPowerRangeHeader {
-            get {
-                return ResourceManager.GetString("SmartPowerRangeHeader", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Smart Auto maps power draw onto 0–100% load between these va.
-        /// </summary>
-        public static string SmartPowerRangeNote {
-            get {
-                return ResourceManager.GetString("SmartPowerRangeNote", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to CPU Idle Power (W).
-        /// </summary>
-        public static string SmartCpuIdlePowerWLabel {
-            get {
-                return ResourceManager.GetString("SmartCpuIdlePowerWLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to CPU power at or below which the CPU counts as idle..
-        /// </summary>
-        public static string SmartCpuIdlePowerWDesc {
-            get {
-                return ResourceManager.GetString("SmartCpuIdlePowerWDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to CPU Full-Load Power (W).
-        /// </summary>
-        public static string SmartCpuFullPowerWLabel {
-            get {
-                return ResourceManager.GetString("SmartCpuFullPowerWLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to CPU power that counts as full load. Set it to the CPU long-t.
-        /// </summary>
-        public static string SmartCpuFullPowerWDesc {
-            get {
-                return ResourceManager.GetString("SmartCpuFullPowerWDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to GPU Idle Power (W).
-        /// </summary>
-        public static string SmartGpuIdlePowerWLabel {
-            get {
-                return ResourceManager.GetString("SmartGpuIdlePowerWLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to GPU power at or below which the GPU counts as idle..
-        /// </summary>
-        public static string SmartGpuIdlePowerWDesc {
-            get {
-                return ResourceManager.GetString("SmartGpuIdlePowerWDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to GPU Full-Load Power (W).
-        /// </summary>
-        public static string SmartGpuFullPowerWLabel {
-            get {
-                return ResourceManager.GetString("SmartGpuFullPowerWLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to GPU power that counts as full load. Set it to the GPU TGP pl.
-        /// </summary>
-        public static string SmartGpuFullPowerWDesc {
-            get {
-                return ResourceManager.GetString("SmartGpuFullPowerWDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Critical Temperature Override.
-        /// </summary>
-        public static string CriticalOverrideHeader {
-            get {
-                return ResourceManager.GetString("CriticalOverrideHeader", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Critical Temperature Hold (s).
-        /// </summary>
-        public static string CriticalTempHoldSecondsLabel {
-            get {
-                return ResourceManager.GetString("CriticalTempHoldSecondsLabel", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to How long the hotter chip must stay at or above the critical .
-        /// </summary>
-        public static string CriticalTempHoldSecondsDesc {
-            get {
-                return ResourceManager.GetString("CriticalTempHoldSecondsDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sync with Power Mode.
-        /// </summary>
-        public static string SyncPowerRangeWithPowerMode {
-            get {
-                return ResourceManager.GetString("SyncPowerRangeWithPowerMode", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Takes the full-load power from the power mode in use: the Cu.
-        /// </summary>
-        public static string SyncPowerRangeWithPowerModeDesc {
-            get {
-                return ResourceManager.GetString("SyncPowerRangeWithPowerModeDesc", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to {0}: CPU {1}, GPU {2}.
-        /// </summary>
-        public static string SyncPowerRangeValues {
-            get {
-                return ResourceManager.GetString("SyncPowerRangeValues", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Power mode limits are not available yet on this device. The .
-        /// </summary>
-        public static string SyncPowerRangeUnavailable {
-            get {
-                return ResourceManager.GetString("SyncPowerRangeUnavailable", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Custom.
-        /// </summary>
-        public static string SyncPowerRangeCustomMode {
-            get {
-                return ResourceManager.GetString("SyncPowerRangeCustomMode", resourceCulture);
-            }
-        }
-
     }
 }

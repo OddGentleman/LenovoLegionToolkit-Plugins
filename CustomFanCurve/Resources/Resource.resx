@@ -133,7 +133,7 @@
     <value>Acoustic Offset</value>
   </data>
   <data name="AddNodeTooltip" xml:space="preserve">
-    <value>Add a new node</value>
+    <value>Add a new node.</value>
   </data>
   <data name="Advanced" xml:space="preserve">
     <value>Advanced</value>
@@ -193,10 +193,10 @@
     <value>Sets the lowest fan speed the curve may command, as a percentage of maximum RPM.</value>
   </data>
   <data name="MinimumSpeedPercentTooltip" xml:space="preserve">
-    <value>Accepts 0 to 100. A value of 0 disables the floor and allows the fan to stop. On models that report their own minimum speed, that value applies instead.</value>
+    <value>Accepts 0 to 100 where 0 allows the fan to stop, unless the hardware enforces its own minimum speed.</value>
   </data>
   <data name="WriteRpmInHundredsTooltip" xml:space="preserve">
-    <value>Enable only if fan speed writes drive the fan to maximum. Required on models whose fan control takes values in units of 100 RPM while reporting speeds in raw RPM.</value>
+    <value>Automatically enabled when the speed step is 100 RPM, while enabling it on other models stops the fans unless speed writes drive them to maximum.</value>
   </data>
   <data name="FanRangeTooltip" xml:space="preserve">
     <value>Lowest and highest speed this fan can be commanded to, as reported by the hardware.</value>
@@ -231,6 +231,9 @@
   <data name="DerivativeLookaheadSecondsDesc" xml:space="preserve">
     <value>Time interval (s) to project future temperatures when a spike is detected.</value>
   </data>
+  <data name="CustomFanPowerModeWarningDescription" xml:space="preserve">
+    <value>Custom Fan Curve is enabled but inactive until you switch to Custom mode or enable "Apply to All Power Modes" in Settings.</value>
+  </data>
   <data name="DerivativeSpikeThreshold" xml:space="preserve">
     <value>Temperature Spike Threshold</value>
   </data>
@@ -241,7 +244,7 @@
     <value>EMA Smoothing Coefficient</value>
   </data>
   <data name="EmaAlphaDesc" xml:space="preserve">
-    <value>Weight of new temperature readings in the Exponential Moving Average filter. Lower values increase smoothing but introduce response latency.</value>
+    <value>Controls the Exponential Moving Average weight for new temperature readings, where lower values smooth more with slower response.</value>
   </data>
   <data name="EmaDesc" xml:space="preserve">
     <value>Smooths temperature reading fluctuations using an Exponential Moving Average (EMA) filter.</value>
@@ -251,12 +254,6 @@
   </data>
   <data name="EnableAcousticOffsetDesc" xml:space="preserve">
     <value>Mitigates audible beat frequencies and harmonic resonance by applying a speed offset when fan targets are too similar.</value>
-  </data>
-  <data name="EnableCurve" xml:space="preserve">
-    <value>Custom Fan Curve</value>
-  </data>
-  <data name="EnableCurveDesc" xml:space="preserve">
-    <value>Restores default BIOS automatic fan control when disabled.</value>
   </data>
   <data name="EnableCustomFanCurve" xml:space="preserve">
     <value>Custom Fan Curve</value>
@@ -305,12 +302,6 @@
   </data>
   <data name="ForceRefreshOnSwitchDesc" xml:space="preserve">
     <value>Re-applies custom fan curve targets after switching power modes.</value>
-  </data>
-  <data name="ForceWriteWhenRpmZero" xml:space="preserve">
-    <value>Force Write When Target is 0</value>
-  </data>
-  <data name="ForceWriteWhenRpmZeroDesc" xml:space="preserve">
-    <value>Forces writing to the EC when target RPM is 0 to ensure fans halt completely.</value>
   </data>
   <data name="FullSpeedActive" xml:space="preserve">
     <value>Full Speed...</value>
@@ -457,7 +448,7 @@
     <value>Opens settings panel.</value>
   </data>
   <data name="SmartAutoDashboardSubtitle" xml:space="preserve">
-    <value>Manual fan curves are disabled. The autonomous thermal controller is managing fan speeds based on real-time temperature and power consumption.</value>
+    <value>Manual fan curves are disabled while the autonomous thermal controller manages fan speeds from real-time temperature and power consumption.</value>
   </data>
   <data name="SmartAutoDashboardTitle" xml:space="preserve">
     <value>Autonomous Thermal Control</value>
@@ -465,8 +456,35 @@
   <data name="SmartAutoDecision" xml:space="preserve">
     <value>Decision:</value>
   </data>
+  <data name="SmartAutoDecisionActive" xml:space="preserve">
+    <value>Active Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionAggressive" xml:space="preserve">
+    <value>Aggressive Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionBalanced" xml:space="preserve">
+    <value>Balanced Cooling</value>
+  </data>
+  <data name="SmartAutoDecisionMaxOverride" xml:space="preserve">
+    <value>Max Cooling Override</value>
+  </data>
+  <data name="SmartAutoDecisionPreemptive" xml:space="preserve">
+    <value>Pre-emptive Ramp Up</value>
+  </data>
+  <data name="SmartAutoDecisionRamping" xml:space="preserve">
+    <value>Ramping for Load</value>
+  </data>
+  <data name="SmartAutoDecisionSilent" xml:space="preserve">
+    <value>Maintaining Silent Profile</value>
+  </data>
+  <data name="SmartAutoDecisionSpikeDampen" xml:space="preserve">
+    <value>Dampening Brief Spike</value>
+  </data>
   <data name="SmartAutoDescription" xml:space="preserve">
-    <value>Autonomously manages fan speeds using fuzzy logic based on real-time temperature and power consumption. Manual fan curves are bypassed.</value>
+    <value>Autonomously manages fan speeds using fuzzy logic from real-time temperature and power consumption while bypassing manual curves.</value>
+  </data>
+  <data name="SmartAutoDisabled" xml:space="preserve">
+    <value>Custom Fan Curve is disabled.</value>
   </data>
   <data name="SmartAutoHardwareNotSupported" xml:space="preserve">
     <value>Hardware not supported.</value>
@@ -501,21 +519,44 @@
   <data name="SmartSpikeFilterDesc" xml:space="preserve">
     <value>Ignores short load spikes: fans wait a few seconds (less when hot) before ramping up gradually, and hold briefly before gliding down. Repeated ramp-ups, as in gaming, keep the fans steadier. Emergency temperatures bypass the filter.</value>
   </data>
+  <data name="SmartAutoPowerHeavy" xml:space="preserve">
+    <value>Heavy Load</value>
+  </data>
+  <data name="SmartAutoPowerIdle" xml:space="preserve">
+    <value>Idle</value>
+  </data>
+  <data name="SmartAutoPowerLight" xml:space="preserve">
+    <value>Light Load</value>
+  </data>
   <data name="SmartAutoPowerLoad" xml:space="preserve">
     <value>Power Load:</value>
+  </data>
+  <data name="SmartAutoPowerUnavailable" xml:space="preserve">
+    <value>N/A</value>
   </data>
   <data name="SmartAutoTargetOutput" xml:space="preserve">
     <value>Fan Speed:</value>
   </data>
+  <data name="SmartAutoThermalCold" xml:space="preserve">
+    <value>Cold</value>
+  </data>
+  <data name="SmartAutoThermalCritical" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="SmartAutoThermalHot" xml:space="preserve">
+    <value>Hot</value>
+  </data>
   <data name="SmartAutoThermalState" xml:space="preserve">
     <value>Thermal State:</value>
+  </data>
+  <data name="SmartAutoThermalWarm" xml:space="preserve">
+    <value>Warm</value>
   </data>
   <data name="SpinUpBoost" xml:space="preserve">
     <value>Spin-Up Boost</value>
   </data>
   <data name="SpinUpDesc" xml:space="preserve">
-    <value>When a fan is stopped, it needs a higher initial RPM to overcome static friction.
-With spin-up boost enabled, the system briefly runs the fan at a higher RPM before settling to the target.</value>
+    <value>Briefly runs a stopped fan at a higher initial RPM to overcome static friction before settling to the target speed.</value>
   </data>
   <data name="SpinUpDuration" xml:space="preserve">
     <value>Spin-Up Duration</value>
@@ -583,12 +624,6 @@ With spin-up boost enabled, the system briefly runs the fan at a higher RPM befo
   <data name="UiUpdateIntervalDesc" xml:space="preserve">
     <value>Refresh interval (ms) for the monitoring panel.</value>
   </data>
-  <data name="UseCachedSnapshot" xml:space="preserve">
-    <value>Use Cached Snapshot for Forced Refresh</value>
-  </data>
-  <data name="UseCachedSnapshotDesc" xml:space="preserve">
-    <value>Uses the cached sensor snapshot instead of waiting for a new polling cycle during forced refresh.</value>
-  </data>
   <data name="WindowTitle" xml:space="preserve">
     <value>Custom Fan Curve (WMI)</value>
   </data>
@@ -597,12 +632,6 @@ With spin-up boost enabled, the system briefly runs the fan at a higher RPM befo
   </data>
   <data name="PawnIOWarningDescription" xml:space="preserve">
     <value>You need to install PawnIO first to use hardware sensors!</value>
-  </data>
-  <data name="WriteEachCycle" xml:space="preserve">
-    <value>Write Max Each Cycle in Full Speed</value>
-  </data>
-  <data name="WriteEachCycleDesc" xml:space="preserve">
-    <value>Write max RPM every calculation cycle in full speed mode</value>
   </data>
   <data name="SpikeFilterTimingHeader" xml:space="preserve">
     <value>Spike Filter Timing</value>

@@ -16,11 +16,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public Dictionary<int, int> FanMaxRpms { get; set; } = new();
         public bool FallbackProbeDone { get; set; }
         public bool AlwaysWriteRpm { get; set; } = true;
-        public bool ForceWriteWhenRpmZero { get; set; } = true;
-        public bool WriteRpmInHundreds { get; set; } = false;
         public int MinimumRpmChangeToApply { get; set; } = 50;
         public bool EnableMinimumRpmChangeToApply { get; set; } = true;
-        public int MinimumSpeedPercent { get; set; } = 10;
+        public bool WriteRpmInHundreds { get; set; } = false;
+        public bool IsWriteRpmInHundredsInitialized { get; set; } = false;
+        public int MinimumSpeedPercent { get; set; } = 15;
 
         public bool SpinUpBoostEnabled { get; set; }
         public int SpinUpBoostRpm { get; set; } = 3000;
@@ -33,8 +33,6 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public bool ClearCachedStateWhenLeavingCustomMode { get; set; } = true;
 
         public int UiUpdateIntervalMs { get; set; } = 1000;
-        public bool UseCachedSnapshotForForcedRefresh { get; set; } = true;
-        public bool EnableMaxFanWriteEachCycle { get; set; } = false;
         public int CriticalTemp { get; set; } = 95;
         public double CriticalTempHoldSeconds { get; set; } = 2.0;
 
