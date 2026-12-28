@@ -29,7 +29,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Resource() {
+        public Resource() {
         }
         
         /// <summary>
@@ -210,6 +210,15 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string ClearCacheOnLeaveDesc {
             get {
                 return ResourceManager.GetString("ClearCacheOnLeaveDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closed-Loop Trim.
+        /// </summary>
+        public static string ClosedLoopTrimHeader {
+            get {
+                return ResourceManager.GetString("ClosedLoopTrimHeader", resourceCulture);
             }
         }
         
@@ -417,6 +426,24 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string EnableAcousticOffsetDesc {
             get {
                 return ResourceManager.GetString("EnableAcousticOffsetDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Closed-Loop Trim.
+        /// </summary>
+        public static string EnableClosedLoopTrim {
+            get {
+                return ResourceManager.GetString("EnableClosedLoopTrim", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Corrects for firmware that holds a fan a step or more off the requested speed. Once a target has held steady, the value written is nudged until the measured RPM matches, with a correction learned per 500 RPM band. Corrections reset when Legion Toolkit restarts..
+        /// </summary>
+        public static string EnableClosedLoopTrimDesc {
+            get {
+                return ResourceManager.GetString("EnableClosedLoopTrimDesc", resourceCulture);
             }
         }
         
@@ -1204,6 +1231,42 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Smart Auto Formula.
+        /// </summary>
+        public static string SmartAutoFormula {
+            get {
+                return ResourceManager.GetString("SmartAutoFormula", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Classic.
+        /// </summary>
+        public static string SmartAutoFormulaClassic {
+            get {
+                return ResourceManager.GetString("SmartAutoFormulaClassic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Classic: temperature sets up to 60% and power load adds up to 40%, so the fans react firmly when hot. Fuzzy: upstream&apos;s fuzzy-logic blend, quieter, letting the laptop run warmer under load..
+        /// </summary>
+        public static string SmartAutoFormulaDesc {
+            get {
+                return ResourceManager.GetString("SmartAutoFormulaDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fuzzy.
+        /// </summary>
+        public static string SmartAutoFormulaFuzzy {
+            get {
+                return ResourceManager.GetString("SmartAutoFormulaFuzzy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hardware not supported..
         /// </summary>
         public static string SmartAutoHardwareNotSupported {
@@ -1618,7 +1681,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to How many seconds of the hotter chip's temperature are averaged to detect sustained heat..
+        ///   Looks up a localized string similar to How many seconds of the hotter chip&apos;s temperature are averaged to detect sustained heat..
         /// </summary>
         public static string SmartSustainedWindowSecondsDesc {
             get {
@@ -1929,6 +1992,60 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve.Resources {
         public static string ThermalSafetyNetDesc {
             get {
                 return ResourceManager.GetString("ThermalSafetyNetDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Differences between target and measured speed smaller than this are left alone. Keep it above the normal RPM reading jitter..
+        /// </summary>
+        public static string TrimDeadbandRpmDesc {
+            get {
+                return ResourceManager.GetString("TrimDeadbandRpmDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trim Deadband (RPM).
+        /// </summary>
+        public static string TrimDeadbandRpmLabel {
+            get {
+                return ResourceManager.GetString("TrimDeadbandRpmLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Largest correction added to or taken from a target..
+        /// </summary>
+        public static string TrimMaxRpmDesc {
+            get {
+                return ResourceManager.GetString("TrimMaxRpmDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum Trim (RPM).
+        /// </summary>
+        public static string TrimMaxRpmLabel {
+            get {
+                return ResourceManager.GetString("TrimMaxRpmLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How long a target must hold before it is corrected, and how long to wait between corrections..
+        /// </summary>
+        public static string TrimSettleSecondsDesc {
+            get {
+                return ResourceManager.GetString("TrimSettleSecondsDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trim Settle Time (s).
+        /// </summary>
+        public static string TrimSettleSecondsLabel {
+            get {
+                return ResourceManager.GetString("TrimSettleSecondsLabel", resourceCulture);
             }
         }
         

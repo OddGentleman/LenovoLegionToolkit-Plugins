@@ -50,9 +50,62 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 return 0;
             }
 
-            var (loadValue, isPower, hasLoad, _) = ResolveFanLoad(snapshot, isGpuFan, isSystemFan, settings);
-            var eval = EvaluateSugeno(evalTemp, loadValue, isPower, hasLoad);
-            return (int)Math.Round(maxRpm * (Math.Clamp(eval.TargetPercent, 0f, OutputMax) / OutputMax));
+            float targetPercent;
+            if (settings.SmartAutoFormula == SmartAutoFormula.Classic)
+            {
+                targetPercent = CalculateClassicPercent(snapshot, evalTemp, isGpuFan, isSystemFan, settings);
+            }
+            else
+            {
+                var (loadValue, isPower, hasLoad, _) = ResolveFanLoad(snapshot, isGpuFan, isSystemFan, settings);
+                targetPercent = EvaluateSugeno(evalTemp, loadValue, isPower, hasLoad).TargetPercent;
+            }
+
+            return (int)Math.Round(maxRpm * (Math.Clamp(targetPercent, 0f, OutputMax) / OutputMax));
+        }
+
+        // Classic Formula: Temperature between 50 and 85 C sets up to 60%, power load (on the configured or synced range)
+        // adds up to 40%. Above 55 C at least 15%, below 45 C the fans may stop, at 90 C full speed.
+        private const float ClassicLoadShare = 40f;
+
+        private static float GetClassicPowerLoad(float power, int idleW, int fullW)
+        {
+            if (!IsValid(power)) return -1f;
+            float range = Math.Max(1, fullW - idleW);
+            return Math.Clamp((power - idleW) / range, 0f, 1f);
+        }
+
+        private static float CalculateClassicPercent(HardwareSensorSnapshot snapshot, float temp, bool isGpuFan, bool isSystemFan, CustomFanCurveSettings settings)
+        {
+            if (temp >= 90) return OutputMax;
+
+            float cpuLoad = GetClassicPowerLoad(snapshot[SensorItem.CpuPower], settings.SmartCpuIdlePowerW, PowerRangeSource.GetCpuFullPowerW(settings));
+            float gpuLoad = GetClassicPowerLoad(snapshot[SensorItem.GpuPower], settings.SmartGpuIdlePowerW, PowerRangeSource.GetGpuFullPowerW(settings));
+            float powerLoad = isSystemFan ? Math.Max(cpuLoad, gpuLoad)
+                : isGpuFan ? (snapshot[SensorItem.GpuPower] > 0 ? gpuLoad : cpuLoad)
+                : cpuLoad;
+
+            float loadFactor;
+            if (powerLoad < 0)
+            {
+                float usage = isSystemFan ? Math.Max(snapshot[SensorItem.CpuUtilization], snapshot[SensorItem.GpuUtilization])
+                    : isGpuFan ? snapshot[SensorItem.GpuUtilization]
+                    : snapshot[SensorItem.CpuUtilization];
+                loadFactor = Math.Clamp((usage - 20f) / (70f - 20f), 0f, 1f);
+            }
+            else
+            {
+                loadFactor = powerLoad;
+            }
+
+            float thermalShare = OutputMax - ClassicLoadShare;
+            float thermalPercent = Math.Clamp((temp - 50f) / (85f - 50f) * thermalShare, 0f, thermalShare);
+            float targetPercent = thermalPercent + loadFactor * ClassicLoadShare;
+
+            if (temp >= 55 && targetPercent < OutputSilent) targetPercent = OutputSilent;
+            if (temp < 45 && targetPercent < OutputSilent) targetPercent = 0;
+
+            return Math.Clamp(targetPercent, 0f, OutputMax);
         }
 
         public static SmartAutoTelemetry GetGlobalTelemetry(HardwareSensorSnapshot snapshot, CustomFanCurveSettings settings)

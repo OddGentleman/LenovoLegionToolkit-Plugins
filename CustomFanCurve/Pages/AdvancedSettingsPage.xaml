@@ -31,6 +31,19 @@
                                     <wpfui:CardControl Margin="0,0,0,8" Padding="16,12" IsEnabled="{Binding IsSmartAutoEnabled}">
                                         <wpfui:CardControl.Header>
                                             <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{x:Static res:Resource.SmartAutoFormula}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{x:Static res:Resource.SmartAutoFormulaDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </wpfui:CardControl.Header>
+                                        <ComboBox Width="160" VerticalAlignment="Center" SelectedIndex="{Binding SmartAutoFormulaIndex}">
+                                            <ComboBoxItem Content="{x:Static res:Resource.SmartAutoFormulaClassic}"/>
+                                            <ComboBoxItem Content="{x:Static res:Resource.SmartAutoFormulaFuzzy}"/>
+                                        </ComboBox>
+                                    </wpfui:CardControl>
+
+                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12" IsEnabled="{Binding IsSmartAutoEnabled}">
+                                        <wpfui:CardControl.Header>
+                                            <StackPanel Margin="0,0,16,0">
                                                 <TextBlock Text="{x:Static res:Resource.SmartSpikeFilter}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
                                                 <TextBlock Text="{x:Static res:Resource.SmartSpikeFilterDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                             </StackPanel>
@@ -239,6 +252,46 @@
                                             </StackPanel>
                                         </wpfui:CardControl.Header>
                                         <wpfui:TextBox Width="80" VerticalAlignment="Center" local:TextBoxBehavior.NumericOnly="True" Text="{Binding CriticalTempHoldSeconds}"/>
+                                    </wpfui:CardControl>
+                                </StackPanel>
+
+                            <TextBlock Style="{StaticResource SubHeader}" Text="{x:Static res:Resource.ClosedLoopTrimHeader}"/>
+                                <StackPanel>
+                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12">
+                                        <wpfui:CardControl.Header>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{x:Static res:Resource.EnableClosedLoopTrim}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{x:Static res:Resource.EnableClosedLoopTrimDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </wpfui:CardControl.Header>
+                                        <wpfui:ToggleSwitch VerticalAlignment="Center" IsChecked="{Binding EnableClosedLoopTrim}"/>
+                                    </wpfui:CardControl>
+                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12" IsEnabled="{Binding EnableClosedLoopTrim}">
+                                        <wpfui:CardControl.Header>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{x:Static res:Resource.TrimDeadbandRpmLabel}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{x:Static res:Resource.TrimDeadbandRpmDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </wpfui:CardControl.Header>
+                                        <wpfui:TextBox Width="80" VerticalAlignment="Center" local:TextBoxBehavior.NumericOnly="True" Text="{Binding TrimDeadbandRpm}"/>
+                                    </wpfui:CardControl>
+                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12" IsEnabled="{Binding EnableClosedLoopTrim}">
+                                        <wpfui:CardControl.Header>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{x:Static res:Resource.TrimMaxRpmLabel}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{x:Static res:Resource.TrimMaxRpmDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </wpfui:CardControl.Header>
+                                        <wpfui:TextBox Width="80" VerticalAlignment="Center" local:TextBoxBehavior.NumericOnly="True" Text="{Binding TrimMaxRpm}"/>
+                                    </wpfui:CardControl>
+                                    <wpfui:CardControl Margin="0,0,0,8" Padding="16,12" IsEnabled="{Binding EnableClosedLoopTrim}">
+                                        <wpfui:CardControl.Header>
+                                            <StackPanel Margin="0,0,16,0">
+                                                <TextBlock Text="{x:Static res:Resource.TrimSettleSecondsLabel}" FontSize="13" Foreground="{DynamicResource TextFillColorPrimaryBrush}"/>
+                                                <TextBlock Text="{x:Static res:Resource.TrimSettleSecondsDesc}" FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                            </StackPanel>
+                                        </wpfui:CardControl.Header>
+                                        <wpfui:TextBox Width="80" VerticalAlignment="Center" local:TextBoxBehavior.NumericOnly="True" Text="{Binding TrimSettleSeconds}"/>
                                     </wpfui:CardControl>
                                 </StackPanel>
 

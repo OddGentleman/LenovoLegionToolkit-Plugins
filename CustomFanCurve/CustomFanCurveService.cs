@@ -55,6 +55,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         private readonly ConcurrentDictionary<int, long> _emaTick = new();
         private readonly ConcurrentDictionary<int, double> _emaHardwareMax = new();
         private bool _acousticOffsetActive;
+        private readonly ConcurrentDictionary<(int FanId, int Band), int> _trimRpm = new();
+        private readonly ConcurrentDictionary<int, (int TargetRpm, long SinceTicks)> _trimSettle = new();
+        private const int TrimBandRpm = 500;
 
         private readonly ConcurrentDictionary<int, float> _lastRawTemp = new();
         private readonly ConcurrentDictionary<int, long> _lastRawTempTick = new();
@@ -735,8 +738,9 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 {
                     var r = results[fanId];
                     int finalRpm = r.CurrentRpm;
+                    bool trimChanged = UpdateTrim(fanId, r.TargetRpm, r.CurrentRpm, now);
 
-                    if (r.ShouldWrite)
+                    if (r.ShouldWrite || trimChanged)
                     {
                         _lastWriteTick[fanId] = now;
                         finalRpm = await WriteFanRpmAsync(fanId, r.TargetRpm, r.CurrentRpm);
@@ -1080,6 +1084,63 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             return Task.FromResult((decision.ShouldWrite, decision.TargetRpm, currentRpm));
         }
 
+        // Closed-Loop Trim: Firmware regulates to its own idea of a speed, which can sit a step or more off the requested RPM.
+        // Once a target has held for TrimSettleSeconds, half the remaining error (whole firmware steps) is added to the value
+        // written, learned per 500 RPM band and capped at TrimMaxRpm, until the measured speed is within the deadband.
+        private bool UpdateTrim(int fanId, int targetRpm, int currentRpm, long now)
+        {
+            var settings = _configManager.Settings;
+            if (!settings.EnableClosedLoopTrim || targetRpm <= 0 || currentRpm <= 0)
+            {
+                _trimSettle.TryRemove(fanId, out _);
+                return false;
+            }
+
+            if (!_trimSettle.TryGetValue(fanId, out var settle) || settle.TargetRpm != targetRpm)
+            {
+                _trimSettle[fanId] = (targetRpm, now);
+                return false;
+            }
+
+            if (now - settle.SinceTicks < TimeSpan.FromSeconds(Math.Max(1, settings.TrimSettleSeconds)).Ticks)
+                return false;
+
+            int error = targetRpm - currentRpm;
+            if (Math.Abs(error) < Math.Max(50, settings.TrimDeadbandRpm))
+                return false;
+
+            // Wait a full settle period after every correction so the fan can follow it before it is measured again.
+            _trimSettle[fanId] = (targetRpm, now);
+
+            var key = (fanId, targetRpm / TrimBandRpm);
+            int oldTrim = _trimRpm.GetValueOrDefault(key);
+            int step = Math.Max(settings.WriteRpmInHundreds ? 100 : 1, _hardware.GetRpmStep(fanId));
+            int adjust = (int)Math.Round(error * 0.5 / step) * step;
+            if (adjust == 0) adjust = Math.Sign(error) * step;
+            int maxTrim = Math.Max(0, settings.TrimMaxRpm);
+            int newTrim = Math.Clamp(oldTrim + adjust, -maxTrim, maxTrim);
+            if (newTrim == oldTrim || GetCommandedRpm(fanId, targetRpm, newTrim) == GetCommandedRpm(fanId, targetRpm, oldTrim))
+                return false;
+
+            _trimRpm[key] = newTrim;
+            Logger.Debug($"Fan{fanId}: trim target={targetRpm} measured={currentRpm} error={error} trim {oldTrim}->{newTrim} commanded={GetCommandedRpm(fanId, targetRpm, newTrim)}");
+            return true;
+        }
+
+        private int GetCommandedRpm(int fanId, int targetRpm)
+        {
+            if (!_configManager.Settings.EnableClosedLoopTrim || targetRpm <= 0) return targetRpm;
+            return GetCommandedRpm(fanId, targetRpm, _trimRpm.GetValueOrDefault((fanId, targetRpm / TrimBandRpm)));
+        }
+
+        private int GetCommandedRpm(int fanId, int targetRpm, int trim)
+        {
+            if (trim == 0 || targetRpm <= 0) return targetRpm;
+            int maxRpm = _hardware.GetMaxRpm(fanId);
+            int floorRpm = Math.Min(_hardware.GetMinRpm(fanId), maxRpm);
+            return Math.Clamp(targetRpm + trim, floorRpm, maxRpm);
+        }
+
         private async Task<int> WriteFanRpmAsync(int fanId, int targetRpm, int currentRpm)
         {
             var settings = _configManager.Settings;
@@ -1092,7 +1153,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                     await Task.Delay(settings.SpinUpBoostDurationMs).ConfigureAwait(false);
                 }
 
-                await _hardware.SetFanRpmAsync(fanId, targetRpm).ConfigureAwait(false);
+                await _hardware.SetFanRpmAsync(fanId, GetCommandedRpm(fanId, targetRpm)).ConfigureAwait(false);
                 _lastAppliedRpm[fanId] = targetRpm;
                 
                 try
@@ -1316,6 +1377,7 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 _lastRawTemp.Clear();
                 _lastRawTempTick.Clear();
                 _smartRampGate.Clear();
+                _trimSettle.Clear();
             }
         }
 

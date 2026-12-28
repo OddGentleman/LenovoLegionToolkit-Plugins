@@ -93,7 +93,25 @@ Custom mode changes apply on the next cycle, without a restart. Idle power stays
 
 **All tuning is in the settings screen.** The spike filter timings, the sustained-heat values, the Smart Auto power range and the critical hold used to be config-file only. They are now under Settings → Advanced, each with a description, in sections that grey out when the feature they belong to is off.
 
-**Saving settings applies them once.** The settings window saved each of its 65 settings separately, and every save rewrote the config file and triggered a power mode check and fan refresh: 70 mode checks within half a second in the debug log. Saving now writes only the settings that changed, with one file write and one refresh.
+**Saving settings applies them once.** The settings window saved each of its 65 settings separately, and every save rewrote the config file and triggered a power mode check and fan refresh: 70 mode checks within half a second in the debug log. Upstream has since added the same fix (one file write and one refresh per save, only when something changed), and this fork now uses upstream's version.
+
+**Smart Auto has a choice of formula.** Upstream replaced Smart Auto's formula with a fuzzy-logic (Sugeno) controller. It is noticeably quieter when hot, so the laptop runs warmer under load. **Smart Auto Formula** under Settings → Advanced picks between:
+- **Classic** (default): this fork's formula. Temperature from 50 to 85°C sets up to 60% of the fan speed, power load adds up to 40%, and 90°C means full speed.
+- **Fuzzy**: upstream's controller.
+
+Both read power on the configurable or power-mode-synced range described above. For Fuzzy, the readings are rescaled onto the 20–65 W scale its thresholds were tuned on, so at the default range it behaves exactly as upstream. CPU fan speed as % of maximum, at the default power range:
+
+| Temperature / CPU power | Classic | Fuzzy |
+|---|---|---|
+| 62°C / 35 W | 34% | 35% |
+| 70°C / 60 W | 70% | 54% |
+| 78°C / 60 W | 84% | 70% |
+| 85°C / 60 W | 96% | 70% |
+| 85°C / 10 W | 60% | 28% |
+
+The spike filter, Hold Minimum Speed at Idle and the safety paths work the same with either formula.
+
+**Closed-loop trim.** Firmware regulates the fans to its own idea of a speed, which can sit a step or more off the requested RPM. With **Closed-Loop Trim** on (Settings → Advanced, off by default), once a target has held for **Trim Settle Time** (8 s), the plugin compares the measured RPM with the target. If they differ by more than **Trim Deadband** (150 RPM), it adds half the difference, in whole firmware steps, to the value it writes. It waits another settle period before correcting again, and never corrects by more than **Maximum Trim** (600 RPM). Corrections are learned separately for each 500 RPM band, because the error usually differs between slow and fast speeds. They reset when Legion Toolkit restarts. The debug log records each correction (`trim target=… measured=… commanded=…`). Targets, the dashboard and the write decisions still use the requested speed; only the value sent to the firmware changes.
 
 **Clicking anywhere on a toggle card flips its switch.** As in Windows Settings, a click on the card's title, description or empty space toggles the switch, not only a click on the switch itself. It runs the same code as clicking the switch, so bindings and handlers behave the same. A card is skipped when it has anything else to interact with (a drop-down, number box, slider, button or a second switch), so cards like Always on USB still need their drop-down. The plugin hooks the card control type when it loads, so this applies to every card in Legion Toolkit, including its own pages, and to cards added in later versions, with no change to Legion Toolkit itself.
 
@@ -133,11 +151,11 @@ The Spike Filter is on by default. Every other new setting defaults to the upstr
 
 Everything is in the settings screen:
 
-- **Settings → Advanced:** turn on **Hold Minimum Speed at Idle** and **Sync with Power Mode** for Smart Auto, and **Curve Spike Filter** for custom curves. On the 16IRX9, also turn on upstream's **Write RPM in Hundreds** and set **Minimum Fan Speed** to 17% (see below). Without the sync, set **CPU Full-Load Power** to the CPU long-term power limit and **GPU Full-Load Power** to the GPU TGP plus Dynamic Boost (70 W and 140 W in this laptop's Custom mode).
+- **Settings → Advanced:** turn on **Hold Minimum Speed at Idle** and **Sync with Power Mode** for Smart Auto, and **Curve Spike Filter** for custom curves. On the 16IRX9, also set **Minimum Fan Speed** to 17% (see below). Upstream's **Write RPM in Hundreds** is now detected automatically on first start (it is on for the 16IRX9); check it if the fans run at maximum whatever the target. Without the sync, set **CPU Full-Load Power** to the CPU long-term power limit and **GPU Full-Load Power** to the GPU TGP plus Dynamic Boost (70 W and 140 W in this laptop's Custom mode).
 - **Other pages:** turn off **Always Write RPM**, and turn on EMA at 0.35. Set the CPU and GPU fans' sensor source on the Smart Auto dashboard (see the table above).
 
 If your config came from an earlier build of this fork, check **Averaging Time** under Sustained Heat (`SmartSustainedWindowSeconds`). It used to mean "two ramp-ups within this many seconds" (saved as 120). It now sets the averaging time for sustained-heat detection, and 30 is the tested value.
 
-**Minimum fan speed.** The 16IRX9 firmware reports a fan minimum of 0, so the minimum comes from upstream's **Minimum Fan Speed** percentage. 17% of the 5,600 RPM maximum gives 1,000 RPM, the speed the idle hold was tested at; the default of 10% gives 600 RPM. Unlike upstream, which raises every target below the minimum up to it, this fork keeps its own handling: curve targets below the minimum hand the fan back to the BIOS, and Smart Auto with **Hold Minimum Speed at Idle** holds the minimum.
+**Minimum fan speed.** The 16IRX9 firmware reports a fan minimum of 0, so the minimum comes from upstream's **Minimum Fan Speed** percentage. 17% of the 5,600 RPM maximum gives 1,000 RPM, the speed the idle hold was tested at; upstream's new default of 15% gives 900 RPM (840 rounded up to the next 100 RPM step). Unlike upstream, which raises every target below the minimum up to it, this fork keeps its own handling: curve targets below the minimum hand the fan back to the BIOS, and Smart Auto with **Hold Minimum Speed at Idle** holds the minimum.
 
 Fixes 1–4 are on the [`fix/wmi-units-and-smart-auto`](https://github.com/OddGentleman/LenovoLegionToolkit-Plugins/tree/fix/wmi-units-and-smart-auto) branch as separate commits, intended for upstream. That branch also carries a units fix that upstream has since added as **Write RPM in Hundreds**. The further tuning is on `main` only. For build instructions, see the [upstream README](https://github.com/LenovoLegionToolkit-Team/LenovoLegionToolkit-Plugins#building).

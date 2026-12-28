@@ -2,6 +2,14 @@ using System.Collections.Generic;
 
 namespace LenovoLegionToolkit.Plugin.CustomFanCurve
 {
+    // Classic: the fork's formula, temperature sets up to 60% and power load adds up to 40%.
+    // Fuzzy: upstream's Sugeno fuzzy-logic blend, quieter when hot.
+    public enum SmartAutoFormula
+    {
+        Classic,
+        Fuzzy
+    }
+
     public class CustomFanCurveSettings
     {
         public bool IsCustomFanEnabled { get; set; }
@@ -35,6 +43,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
         public int UiUpdateIntervalMs { get; set; } = 1000;
         public int CriticalTemp { get; set; } = 95;
         public double CriticalTempHoldSeconds { get; set; } = 2.0;
+        public SmartAutoFormula SmartAutoFormula { get; set; } = SmartAutoFormula.Classic;
+        public bool EnableClosedLoopTrim { get; set; } = false;
+        public int TrimDeadbandRpm { get; set; } = 150;
+        public int TrimMaxRpm { get; set; } = 600;
+        public double TrimSettleSeconds { get; set; } = 8.0;
 
         public double EmaAlpha { get; set; } = 0.2;
         public int StepDownRateRpmPerSec { get; set; } = 400;

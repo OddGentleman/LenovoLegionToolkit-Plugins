@@ -68,6 +68,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             _smartGpuFullPowerW = s.SmartGpuFullPowerW;
             _syncPowerRangeWithPowerMode = s.SyncPowerRangeWithPowerMode;
             _criticalTempHoldSeconds = s.CriticalTempHoldSeconds;
+            _smartAutoFormula = s.SmartAutoFormula;
+            _enableClosedLoopTrim = s.EnableClosedLoopTrim;
+            _trimDeadbandRpm = s.TrimDeadbandRpm;
+            _trimMaxRpm = s.TrimMaxRpm;
+            _trimSettleSeconds = s.TrimSettleSeconds;
             _safeMaxPercentAtMaxTemp = s.SafeMaxPercentAtMaxTemp;
 
             _enableAcousticOffset = s.EnableAcousticOffset;
@@ -126,6 +131,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
                 s.CriticalTemp = _criticalTemp;
                 s.SafeMaxPercentAtMaxTemp = _safeMaxPercentAtMaxTemp;
                 s.CriticalTempHoldSeconds = _criticalTempHoldSeconds;
+                s.SmartAutoFormula = _smartAutoFormula;
+                s.EnableClosedLoopTrim = _enableClosedLoopTrim;
+                s.TrimDeadbandRpm = _trimDeadbandRpm;
+                s.TrimMaxRpm = _trimMaxRpm;
+                s.TrimSettleSeconds = _trimSettleSeconds;
 
                 s.SmartSpikeIgnoreSeconds = _smartSpikeIgnoreSeconds;
                 s.SmartRampUpRpmPerSec = _smartRampUpRpmPerSec;
@@ -716,6 +726,41 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             }
         }
 
+        private SmartAutoFormula _smartAutoFormula;
+        public int SmartAutoFormulaIndex
+        {
+            get => (int)_smartAutoFormula;
+            set { var v = (SmartAutoFormula)Math.Clamp(value, 0, 1); if (_smartAutoFormula != v) { _smartAutoFormula = v; OnPropertyChanged(); } }
+        }
+
+        private bool _enableClosedLoopTrim;
+        public bool EnableClosedLoopTrim
+        {
+            get => _enableClosedLoopTrim;
+            set { if (_enableClosedLoopTrim != value) { _enableClosedLoopTrim = value; OnPropertyChanged(); } }
+        }
+
+        private int _trimDeadbandRpm;
+        public int TrimDeadbandRpm
+        {
+            get => _trimDeadbandRpm;
+            set { var v = Math.Max(50, value); if (_trimDeadbandRpm != v) { _trimDeadbandRpm = v; OnPropertyChanged(); } }
+        }
+
+        private int _trimMaxRpm;
+        public int TrimMaxRpm
+        {
+            get => _trimMaxRpm;
+            set { var v = Math.Max(0, value); if (_trimMaxRpm != v) { _trimMaxRpm = v; OnPropertyChanged(); } }
+        }
+
+        private double _trimSettleSeconds;
+        public double TrimSettleSeconds
+        {
+            get => _trimSettleSeconds;
+            set { var v = Math.Max(1, value); if (Math.Abs(_trimSettleSeconds - v) > 0.0001) { _trimSettleSeconds = v; OnPropertyChanged(); } }
+        }
+
         private double _criticalTempHoldSeconds;
         public double CriticalTempHoldSeconds
         {
@@ -888,6 +933,11 @@ namespace LenovoLegionToolkit.Plugin.CustomFanCurve
             SmartGpuFullPowerW = defaultSettings.SmartGpuFullPowerW;
             SyncPowerRangeWithPowerMode = defaultSettings.SyncPowerRangeWithPowerMode;
             CriticalTempHoldSeconds = defaultSettings.CriticalTempHoldSeconds;
+            SmartAutoFormulaIndex = (int)defaultSettings.SmartAutoFormula;
+            EnableClosedLoopTrim = defaultSettings.EnableClosedLoopTrim;
+            TrimDeadbandRpm = defaultSettings.TrimDeadbandRpm;
+            TrimMaxRpm = defaultSettings.TrimMaxRpm;
+            TrimSettleSeconds = defaultSettings.TrimSettleSeconds;
             SafeMaxPercentAtMaxTemp = defaultSettings.SafeMaxPercentAtMaxTemp;
 
             EnableAcousticOffset = defaultSettings.EnableAcousticOffset;

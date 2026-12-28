@@ -771,4 +771,43 @@
   <data name="SyncPowerRangeCustomMode" xml:space="preserve">
     <value>Custom</value>
   </data>
+  <data name="SmartAutoFormula" xml:space="preserve">
+    <value>Smart Auto Formula</value>
+  </data>
+  <data name="SmartAutoFormulaDesc" xml:space="preserve">
+    <value>Classic: temperature sets up to 60% and power load adds up to 40%, so the fans react firmly when hot. Fuzzy: upstream's fuzzy-logic blend, quieter, letting the laptop run warmer under load.</value>
+  </data>
+  <data name="SmartAutoFormulaClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="SmartAutoFormulaFuzzy" xml:space="preserve">
+    <value>Fuzzy</value>
+  </data>
+  <data name="ClosedLoopTrimHeader" xml:space="preserve">
+    <value>Closed-Loop Trim</value>
+  </data>
+  <data name="EnableClosedLoopTrim" xml:space="preserve">
+    <value>Closed-Loop Trim</value>
+  </data>
+  <data name="EnableClosedLoopTrimDesc" xml:space="preserve">
+    <value>Corrects for firmware that holds a fan a step or more off the requested speed. Once a target has held steady, the value written is nudged until the measured RPM matches, with a correction learned per 500 RPM band. Corrections reset when Legion Toolkit restarts.</value>
+  </data>
+  <data name="TrimDeadbandRpmLabel" xml:space="preserve">
+    <value>Trim Deadband (RPM)</value>
+  </data>
+  <data name="TrimDeadbandRpmDesc" xml:space="preserve">
+    <value>Differences between target and measured speed smaller than this are left alone. Keep it above the normal RPM reading jitter.</value>
+  </data>
+  <data name="TrimMaxRpmLabel" xml:space="preserve">
+    <value>Maximum Trim (RPM)</value>
+  </data>
+  <data name="TrimMaxRpmDesc" xml:space="preserve">
+    <value>Largest correction added to or taken from a target.</value>
+  </data>
+  <data name="TrimSettleSecondsLabel" xml:space="preserve">
+    <value>Trim Settle Time (s)</value>
+  </data>
+  <data name="TrimSettleSecondsDesc" xml:space="preserve">
+    <value>How long a target must hold before it is corrected, and how long to wait between corrections.</value>
+  </data>
 </root>
